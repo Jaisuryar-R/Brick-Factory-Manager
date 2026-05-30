@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-50: #fff7ed;
+  --color-primary-100: #ffedd5;
+  --color-primary-500: #f97316;
+  --color-primary-600: #ea580c;
+  --color-primary-700: #c2410c;
+  --color-success-500: #22c55e;
+  --color-warning-500: #fbbf24;
+  --color-danger-500: #ef4444;
+  
+  /* Custom non-standard slate grades */
+  --color-slate-150: #eaf0f6;
+  --color-slate-250: #d6e0ea;
+  --color-slate-350: #b0c0d4;
+  --color-slate-450: #7d8da4;
+  --color-slate-550: #55647a;
+  --color-slate-650: #3d4b5f;
+  --color-slate-750: #293548;
+  --color-slate-850: #172033;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-850 min-h-screen antialiased transition-colors duration-250 select-none;
+    font-family: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+    /* Optimize for mobile */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Support standard layout resets */
+  #root {
+    @apply min-h-screen flex flex-col;
+  }
+}
+
+/* Custom animations for premium feel */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Soft scrollbar design */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 dark:bg-slate-700 rounded-full;
+}
+
+/* Hide default input arrows */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type=number] {
+  -moz-appearance: textfield;
+}
